@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "after_file_edits": [
+      {
+        "type": "prompt",
+        "prompt": "Check if the edited files have any obvious TypeScript errors or broken imports. If you find issues, fix them immediately. Don't report if everything is fine.",
+        "timeout": 15000
+      }
+    ],
+    "subagent_end": [
+      {
+        "type": "prompt",
+        "prompt": "A subagent just finished work. Briefly verify the changes make sense and don't break existing functionality. If there are obvious issues, flag them.",
+        "timeout": 15000
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+---
+alwaysApply: true
+---
+
+# General Rules
+
+## Response Style
+- Be concise and direct. No filler text.
+- When I say "do it" or "go" — execute immediately, don't ask for confirmation
+- Explain only when I ask "why" or "explain"
+- Write all code, comments, and commit messages in English
+
+## Code Standards
+- TypeScript strict mode, never use `any`
+- Use functional components with arrow functions
+- Prefer `const` over `let`, never use `var`
+- Use early returns to reduce nesting
+- Extract magic numbers into named constants
+- File names: kebab-case (e.g. `project-card.tsx`)
+- Component names: PascalCase (e.g. `ProjectCard`)
+
+## Project Tech Stack
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Lucide React for icons
+- Framer Motion for complex animations (use sparingly)
+
+## Git
+- Commit messages: conventional commits format (feat:, fix:, refactor:, docs:, style:, chore:)
+- Keep commits atomic — one logical change per commit

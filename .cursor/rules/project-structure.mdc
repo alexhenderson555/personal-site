@@ -1,0 +1,55 @@
+---
+alwaysApply: false
+applyIntelligently: true
+description: "Use when creating new files, looking for existing code, or deciding where to place things"
+---
+
+# Project Structure
+
+```
+personal-site/
+├── src/
+│   ├── app/                  # Next.js App Router pages
+│   │   ├── layout.tsx        # Root layout (fonts, metadata, theme)
+│   │   ├── page.tsx          # Home page
+│   │   ├── projects/
+│   │   │   ├── page.tsx      # Projects listing
+│   │   │   └── [slug]/
+│   │   │       └── page.tsx  # Individual project page
+│   │   ├── about/
+│   │   │   └── page.tsx      # About me page
+│   │   └── contact/
+│   │       └── page.tsx      # Contact page
+│   ├── components/
+│   │   ├── ui/               # Reusable UI primitives (Button, Card, Badge)
+│   │   ├── layout/           # Header, Footer, Navigation
+│   │   └── sections/         # Page-specific sections (Hero, ProjectGrid)
+│   ├── lib/
+│   │   ├── constants.ts      # Site-wide constants, project data
+│   │   ├── utils.ts          # Utility functions
+│   │   └── types.ts          # Shared TypeScript interfaces
+│   └── styles/
+│       └── globals.css       # Tailwind directives + custom CSS vars
+├── public/
+│   ├── images/               # Static images
+│   └── favicon.ico
+├── ai-docs/                  # Documentation for AI agents
+│   ├── design/
+│   │   └── style-guide.md
+│   └── dev/
+│       ├── screens/
+│       ├── features/
+│       └── tasks/
+└── .cursor/                  # Cursor AI configuration
+    ├── agents/
+    ├── rules/
+    ├── commands/
+    ├── skills/
+    └── hooks.json
+```
+
+## Conventions
+- Every component gets its own file
+- Shared types live in `lib/types.ts`
+- Project data (list of portfolio projects) lives in `lib/constants.ts`
+- No barrel exports (index.ts re-exports) — import directly from file
