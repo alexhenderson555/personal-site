@@ -11,7 +11,9 @@ export interface Project {
     github?: string;
   };
   image?: string;
+  screenshots?: string[];
   aiTools: string[];
+  content?: string;
 }
 
 export interface BlogPost {

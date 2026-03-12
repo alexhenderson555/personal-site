@@ -42,7 +42,9 @@ export default function ProjectsPage() {
                     </span>
                   </div>
                   <h2 className="font-display text-xl font-semibold tracking-tight group-hover:text-accent transition-colors duration-200">
-                    {project.title}
+                    <Link href={`/projects/${project.id}`}>
+                      {project.title}
+                    </Link>
                   </h2>
                   <p className="text-sm text-text-secondary leading-relaxed mt-2">
                     {project.description}

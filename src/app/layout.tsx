@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { PlayerProvider } from "@/components/player-context";
 import { MusicPlayer } from "@/components/layout/music-player";
+import { EasterEggs } from "@/components/easter-eggs";
 import "@/styles/globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -62,14 +64,17 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen grid-bg">
         <ThemeProvider>
-          <div className="fixed inset-0 pointer-events-none">
-            <div className="absolute inset-y-0 left-[calc(50%-640px)] w-px guide-line hidden xl:block" />
-            <div className="absolute inset-y-0 right-[calc(50%-640px)] w-px guide-line hidden xl:block" />
-          </div>
-          <div className="pb-24">
-            {children}
-          </div>
-          <MusicPlayer />
+          <PlayerProvider>
+            <div className="fixed inset-0 pointer-events-none">
+              <div className="absolute inset-y-0 left-[calc(50%-640px)] w-px guide-line hidden xl:block" />
+              <div className="absolute inset-y-0 right-[calc(50%-640px)] w-px guide-line hidden xl:block" />
+            </div>
+            <div className="pb-24">
+              {children}
+            </div>
+            <MusicPlayer />
+            <EasterEggs />
+          </PlayerProvider>
         </ThemeProvider>
       </body>
     </html>

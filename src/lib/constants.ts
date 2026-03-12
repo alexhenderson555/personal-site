@@ -12,6 +12,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: "Projects", href: "/projects" },
   { label: "Music", href: "/music" },
+  { label: "Games", href: "/games" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -109,31 +110,16 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-export const TRACKS: Track[] = [
-  { id: "1", title: "Reach", artist: "Jager", duration: "6:12" },
-  { id: "2", title: "Personal", artist: "Da Africa Deep & Kali Mija", duration: "7:03" },
-  { id: "3", title: "Swim (Mixed)", artist: "Tripolism", duration: "5:48" },
-  { id: "4", title: "Digging Deeper", artist: "Alison Goldfrapp & Claptone", duration: "6:34" },
-  { id: "5", title: "Wake Me Up", artist: "RBOR", duration: "4:22" },
-  { id: "6", title: "Too Many Roads (Fahlberg Remix)", artist: "Jessica Brankka", duration: "7:15" },
-  { id: "7", title: "White Noise", artist: "Disclosure ft. AlunaGeorge", duration: "4:58" },
-  { id: "8", title: "Sonnenschiff", artist: "Alain Grasselli", duration: "6:41" },
-  { id: "9", title: "Manna (Mixed)", artist: "Arabic Piano", duration: "5:33" },
-  { id: "10", title: "Can't Do Without You", artist: "Caribou", duration: "5:07" },
-  { id: "11", title: "Hey Hey", artist: "Dennis Ferrer", duration: "6:20" },
-  { id: "12", title: "Get It Together", artist: "Drake ft. Black Coffee & Jorja Smith", duration: "5:45" },
-  { id: "13", title: "Cape Coast", artist: "&ME", duration: "7:30" },
-  { id: "14", title: "Burn Me Down", artist: "millforlife & TWINNS", duration: "4:48" },
-  { id: "15", title: "All I Need", artist: "TIFI & Singhara", duration: "5:12" },
-  { id: "16", title: "Angiru", artist: "Brian David", duration: "6:55" },
-];
+import tracksData from "@/data/tracks.json";
 
-// Replace with your own Spotify playlist ID
-// Create a playlist on Spotify with your fav tracks, then grab the ID from the share URL:
-// https://open.spotify.com/playlist/THIS_IS_THE_ID?si=...
-export const SPOTIFY_PLAYLIST_ID = "37i9dQZF1DX2TRYkJECvfC";
+const MUSIC_BASE = process.env.NEXT_PUBLIC_MUSIC_URL || "/music";
 
-export const RECOGNIZED_TRACK_COUNT = 545;
+export const TRACKS: Track[] = (tracksData as Track[]).map((t) => ({
+  ...t,
+  src: t.src ? `${MUSIC_BASE}/${t.src.replace(/^\/music\//, "")}` : undefined,
+}));
+
+export const RECOGNIZED_TRACK_COUNT = TRACKS.length;
 
 export const SKILLS = [
   "TypeScript", "React", "Next.js", "Python", "Tailwind CSS",

@@ -30,6 +30,10 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
+
+# audio files (too large for git, host separately)
+/public/music/
 
 # vercel
 .vercel

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ExternalLink, Github } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { BentoCard } from "@/components/ui/bento-card";
@@ -9,8 +10,6 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard = ({ project, delay = 0 }: ProjectCardProps) => {
-  const primaryLink = project.links.github || (project.links.demo !== "#" ? project.links.demo : undefined);
-
   return (
     <BentoCard className="group relative" delay={delay}>
       <div className="absolute top-4 right-4">
@@ -21,13 +20,9 @@ export const ProjectCard = ({ project, delay = 0 }: ProjectCardProps) => {
 
       <div className="space-y-3">
         <h3 className="font-display text-xl font-semibold tracking-tight group-hover:text-accent transition-colors duration-200">
-          {primaryLink ? (
-            <a href={primaryLink} target="_blank" rel="noopener noreferrer">
-              {project.title}
-            </a>
-          ) : (
-            project.title
-          )}
+          <Link href={`/projects/${project.id}`}>
+            {project.title}
+          </Link>
         </h3>
         <p className="text-xs font-mono text-text-muted uppercase tracking-widest">
           {project.date}

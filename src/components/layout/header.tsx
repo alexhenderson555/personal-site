@@ -26,6 +26,7 @@ export const Header = () => {
         <div className="flex items-center gap-6">
           <Link
             href="/"
+            data-logo
             className="font-display text-lg font-medium tracking-tight hover:text-accent transition-colors duration-200"
           >
             {SITE.shortName}
