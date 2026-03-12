@@ -1,0 +1,40 @@
+---
+alwaysApply: false
+applyIntelligently: true
+description: "Use when working on UI, styling, colors, typography, layout, or any visual element"
+---
+
+# Design System Rules
+
+Always reference `ai-docs/design/style-guide.md` for the full design token list.
+
+## Color Palette (Dark Minimal)
+- Background: `#0a0a0a` (primary), `#111111` (elevated surfaces)
+- Text: `#fafafa` (primary), `#a1a1aa` (secondary/muted)
+- Border: `#262626` (subtle), `#3f3f46` (hover)
+- Accent: `#3b82f6` (blue — links, CTAs, highlights)
+- Success: `#22c55e`, Error: `#ef4444`, Warning: `#eab308`
+
+## Typography
+- Font: Inter (or system sans-serif fallback)
+- Headings: font-bold, tracking-tight
+- Body: text-base (16px), leading-relaxed
+- Muted text: text-zinc-500
+
+## Spacing
+- Section padding: `py-20 md:py-32`
+- Container: `max-w-5xl mx-auto px-6`
+- Card padding: `p-6`
+- Element gaps: multiples of 4 (gap-4, gap-6, gap-8)
+
+## Components
+- Cards: `bg-zinc-900 border border-zinc-800 rounded-xl`
+- Buttons: `px-4 py-2 rounded-lg font-medium transition-colors duration-200`
+- Links: accent color on hover, underline-offset-4
+- Tags/Badges: `px-2 py-1 text-xs rounded-md bg-zinc-800 text-zinc-400`
+
+## Responsive
+- Mobile first: default styles are mobile
+- `md:` breakpoint for tablet (768px)
+- `lg:` breakpoint for desktop (1024px)
+- Never hide content on mobile — reflow it
