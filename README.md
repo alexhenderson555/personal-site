@@ -1,27 +1,35 @@
 # Personal site (lab)
 
-Персональный лендинг / лаборатория: Next.js (App Router), React 19, Tailwind CSS v4, Framer Motion. Статическая выгрузка (`output: "export"`) — удобно для GitHub Pages или любого static host.
+## Что делает продукт
 
-## Разделы
+Персональный сайт-лаборатория: лендинг с проектами, блогом, музыкой, мини-играми и контактами. Собран на **Next.js** (App Router), **React 19**, **Tailwind CSS v4**, **Framer Motion**. Сборка — **статический экспорт** (`output: "export"`), удобно для GitHub Pages или любого static hosting.
 
-- Главная, проекты, блог, музыка, мини-игры, контакты
-- Контент частично в `src/lib/project-content.ts`, `blog-content.ts` и статических HTML в корне (наследие / зеркало)
+## Преимущества
 
-## Команды
+- Один стек для контента и интерактива (игры, анимации).
+- Статика без Node на сервере после `build` — дешёвый и быстрый хостинг.
+- Контент частично в TypeScript (`src/lib/project-content.ts`, `blog-content.ts`), частично в статических HTML в корне (наследие / зеркало).
+
+## Установка
+
+**Требования:** Node.js, совместимый с Next16 (см. `package.json`).
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # статический экспорт в каталог out/ (см. next.config.ts)
+npm run build    # артефакты в out/
 npm run lint
 ```
 
-Локальный просмотр собранного сайта: любой static server для папки **`out/`** (например `npx serve out`).
+Просмотр собранного сайта: поднять любой static server на папке **`out/`** (например `npx serve out`).
 
-## Деплой (GitHub Pages)
+**Деплой:** после `npm run build` выкладывайте содержимое **`out/`**. Для GitHub Pages в `package.json` есть `gh-pages`.
 
-В `package.json` есть `gh-pages`. После `npm run build` выкладывайте содержимое **`out/`** на хостинг.
+## Траблшутинг
 
-## Требования
-
-- Node.js с поддержкой текущего Next16 (см. `package.json`)
+| Проблема | Что проверить |
+|----------|----------------|
+| `npm install` падает | Версия Node (обновить LTS), удалить `node_modules` и lock, установить снова. |
+| Ошибки при `next build` | Запустить `npm run lint`, проверить импорты и типы в изменённых файлах. |
+| Пустая или битая страница после деплоя | Базовый путь: для GitHub Pages может понадобиться `basePath`/`assetPrefix` в `next.config.ts`. |
+| Стили не те в проде | Убедиться, что на хостинг залита именно папка **`out/`**, а не исходники. |
